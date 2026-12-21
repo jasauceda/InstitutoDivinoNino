@@ -1,0 +1,8 @@
+{
+  "name": "drop-b6740224-968",
+  "compatibility_date": "2026-07-08",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./public"
+  }
+}

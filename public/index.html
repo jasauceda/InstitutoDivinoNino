@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Instituto Divino Niño</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<nav class="menu" aria-label="Navegación principal">
+  <a href="#inicio" aria-current="page">Inicio</a>
+  <a href="#admisiones">Admisiones</a>
+  <a href="#contacto">Contacto</a>
+</nav>
+
+<header class="portada">
+  <img class="escudo" src="escudo.png" alt="Escudo del Instituto Divino Niño">
+
+  <div>
+    <small>ADMISIONES 2027</small>
+    <h1>Instituto Divino Niño</h1>
+    <h3>Con una educación de calidad <span>“Yo Reinare”</span></h3>
+    <a href="#admisiones" class="ver-precios">Ver precios →</a>
+  </div>
+
+  <img class="idn" src="idn.png" alt="IDN">
+</header>
+
+<main>
+<section id="vista-inicio" class="pagina" aria-label="Inicio">
+  <div class="carrusel" role="region" aria-label="Galería del instituto" aria-roledescription="carrusel" tabindex="0">
+    <div class="marco">
+      <div class="diapositiva" aria-live="polite">
+        <div class="muestra" aria-hidden="true">
+          <i class="sol"></i>
+          <i class="loma"></i>
+          <i class="loma"></i>
+          <i class="loma"></i>
+        </div>
+        <span id="rotulo">Imagen 1</span>
+        <img id="foto" alt="" hidden>
+      </div>
+      <button class="flecha anterior" aria-label="Imagen anterior"></button>
+      <button class="flecha siguiente" aria-label="Imagen siguiente"></button>
+    </div>
+    <div class="indicadores" aria-label="Elegir imagen" role="group"></div>
+  </div>
+</section>
+
+<section class="pagina ficha" id="vista-admisiones" hidden>
+  <h2>Matrícula y mensualidades</h2>
+  <p>Selecciona un nivel para consultar la matrícula y la mensualidad.</p>
+
+  <details>
+    <summary>Prebásica</summary>
+    <p>Matrícula&nbsp; · &nbsp;<strong>Por Confirmar</strong><br>Mensualidad&nbsp; · &nbsp;<strong>Por Confirmar</strong></p>
+  </details>
+  <details>
+    <summary>Básica</summary>
+    <p>Matrícula&nbsp; · &nbsp;<strong>Por Confirmar</strong><br>Mensualidad&nbsp; · &nbsp;<strong>Por Confirmar</strong></p>
+  </details>
+  <details>
+    <summary>Media</summary>
+    <p>Matrícula&nbsp; · &nbsp;<strong>Por Confirmar</strong><br>Mensualidad&nbsp; · &nbsp;<strong>Por Confirmar</strong></p>
+  </details>
+</section>
+
+<section class="pagina ficha" id="vista-contacto" hidden>
+  <h2>Contacto</h2>
+  <p>Próximamente encontrarás aquí la ubicación y los horarios de atención del instituto.</p>
+  <details>
+    <summary>Ubicación</summary>
+    <p>Dirección y mapa pendientes de confirmación.</p>
+  </details>
+  <details>
+    <summary>WhatsApp y horarios de atención</summary>
+    <p>Número y horarios pendientes de confirmación.</p>
+  </details>
+</section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
