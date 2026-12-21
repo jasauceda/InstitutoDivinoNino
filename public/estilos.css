@@ -212,3 +212,12 @@ html {
   display: inline-block !important;
   visibility: hidden;
 }
+/* Mantener el diseño en modo claro */
+:root {
+  color-scheme: only light;
+}
+
+html, body {
+  background-color: #ffffff;
+  color: #1c3653;
+}
