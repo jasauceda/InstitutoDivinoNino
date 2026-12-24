@@ -1,0 +1,172 @@
+/* Instituto Divino Niño · Apariencia de las cinco pestañas */
+html[data-idn-tema="claro"] { color-scheme:only light; background:#fff; }
+html[data-idn-tema="claro"] body { background:#fff; }
+html[data-idn-tema="oscuro"] {
+  color-scheme:only dark;
+  --idn-fondo:#0c192c; --idn-panel:#142940; --idn-realce:#203b57;
+  --idn-titulo:#f3f7ff; --idn-texto:#c5d7eb; --idn-rosa:#f6bed0;
+  --idn-linea:#395571; --idn-verde:#7ee5ba;
+  background:var(--idn-fondo);
+}
+html[data-idn-tema="oscuro"] body {
+  color:var(--idn-titulo); min-height:100vh;
+  background:radial-gradient(ellipse at 50% 26%,#182e49 0,transparent 68%),var(--idn-fondo);
+}
+html[data-idn-tema="oscuro"] :focus-visible { outline-color:var(--idn-rosa); }
+
+/* Selector de tema. En pantallas estrechas tiene su espacio dentro del menú. */
+html[data-idn-tema] .menu { position:relative; align-items:center; }
+#idn-tema {
+  position:absolute; right:4%; z-index:10; flex:none;
+  --t-fondo:#fff; --t-tono:#f1f6fc; --t-texto:#1c3653; --t-borde:#d3e0ed; --t-activo:#153e65;
+}
+html[data-idn-tema="oscuro"] #idn-tema {
+  --t-fondo:var(--idn-panel); --t-tono:var(--idn-realce); --t-texto:var(--idn-titulo);
+  --t-borde:var(--idn-linea); --t-activo:var(--idn-rosa);
+}
+#idn-tema button {
+  appearance:none; cursor:pointer; color:var(--t-texto); background:transparent;
+  box-sizing:border-box; border:0; font:600 15px/1.35 Arial,sans-serif;
+}
+#idn-tema svg { fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+#idn-tema #idn-tema-abrir {
+  display:grid; place-items:center; border:1px solid var(--t-borde);
+  width:40px; height:40px; border-radius:50%; padding:0; background:var(--t-tono);
+}
+#idn-tema #idn-tema-abrir:hover, #idn-tema #idn-tema-abrir[aria-expanded="true"] { border-color:var(--t-activo); }
+html[data-idn-tema="oscuro"] #idn-tema-abrir { color:#ffdfa9; }
+html[data-idn-tema="claro"] #idn-tema-abrir .idn-sol,
+html[data-idn-tema="oscuro"] #idn-tema-abrir .idn-luna,
+#idn-tema [hidden] { display:none; }
+#idn-tema-opciones {
+  position:absolute; top:calc(100% + 9px); right:0; padding:6px; border-radius:15px;
+  border:1px solid var(--t-borde); background:var(--t-fondo); width:min(186px,80vw);
+  box-shadow:0 10px 32px #06142638; box-sizing:border-box;
+}
+#idn-tema-opciones button {
+  display:flex; align-items:center; gap:10px; width:100%; padding:10px;
+  min-height:44px; border-radius:10px; text-align:left;
+}
+#idn-tema-opciones button:hover, #idn-tema-opciones button[aria-pressed="true"] { background:var(--t-tono); }
+#idn-tema-opciones button[aria-pressed="true"] { color:var(--t-activo); }
+#idn-tema-opciones button[aria-pressed="true"]::after {
+  content:""; width:5px; height:10px; margin-left:auto; margin-right:3px; margin-bottom:3px;
+  border:solid currentColor; border-width:0 2px 2px 0; transform:rotate(45deg);
+}
+@media(max-width:850px){
+  html[data-idn-tema] body nav.menu { gap:0; justify-content:space-evenly; flex-wrap:wrap; }
+  #idn-tema { position:relative; right:auto; }
+}
+@media(max-width:480px){
+  html[data-idn-tema] body nav.menu a[href] { font:600 clamp(12px,3.3vw,15px)/1.5 Arial,sans-serif; padding-inline:0; letter-spacing:-.02em; }
+  #idn-tema #idn-tema-abrir { width:34px; height:34px; }
+  #idn-tema-abrir svg { width:18px; height:18px; }
+}
+@media(max-width:350px){
+  html[data-idn-tema] body nav.menu a[href] {font-size:11.5px;}
+  #idn-tema #idn-tema-abrir {width:30px;height:30px}
+}
+
+/* Inicio, portada compartida y galería */
+[data-idn-tema="oscuro"] .menu { background:#0d1c30; border-color:var(--idn-linea); }
+[data-idn-tema="oscuro"] .menu a { color:var(--idn-texto); }
+[data-idn-tema="oscuro"] .menu a:is(:hover,[aria-current]) { color:var(--idn-rosa); border-color:var(--idn-rosa); }
+[data-idn-tema="oscuro"] .portada img {
+  width:76%; max-width:142px; box-sizing:border-box; aspect-ratio:1; object-fit:contain;
+  padding:7%; justify-self:center; background:white; border-radius:50%;
+  box-shadow:0 0 0 4px #152941,0 0 0 5px #516886;
+}
+[data-idn-tema="oscuro"] .portada small {
+  display:inline-flex; align-items:center; gap:14px; color:var(--idn-rosa);
+}
+[data-idn-tema="oscuro"] .portada small::before,
+[data-idn-tema="oscuro"] .portada small::after {content:"";width:34px;height:1px;background:#bc859d}
+[data-idn-tema="oscuro"] .portada h3 {color:var(--idn-texto)}
+[data-idn-tema="oscuro"] .portada h3 span {color:var(--idn-rosa);border:0}
+[data-idn-tema="oscuro"] .portada a {background:var(--idn-rosa);color:#14233b;border-radius:12px;}
+[data-idn-tema="oscuro"] .portada a:hover {background:#ffdae5;}
+[data-idn-tema="oscuro"] .carrusel .leyendas h2 {color:var(--idn-titulo)}
+[data-idn-tema="oscuro"] .carrusel .leyendas p {color:var(--idn-texto)}
+[data-idn-tema="oscuro"] .carrusel .marco {background:#10243b;outline:1px solid var(--idn-linea)}
+[data-idn-tema="oscuro"] #vista-inicio .carrusel .ampliar-afiche {color:var(--idn-rosa)}
+[data-idn-tema="oscuro"] .carrusel .flecha {background:#192e47;border:1px solid #526b88;color:white}
+[data-idn-tema="oscuro"] .carrusel .flecha:hover {background:var(--idn-realce)}
+[data-idn-tema="oscuro"] .indicadores button::before {background:#7a93ae}
+[data-idn-tema="oscuro"] .indicadores button[aria-current]::before {background:var(--idn-rosa)}
+@media(max-width:740px) {
+  [data-idn-tema="oscuro"] .portada { padding:24px 5% 30px; position:relative; }
+  [data-idn-tema="oscuro"] .portada img { width:clamp(58px,17vw,88px); padding:clamp(6px,1.7vw,10px); }
+  [data-idn-tema="oscuro"] .portada .escudo {justify-self:start;margin-left:5px}
+  [data-idn-tema="oscuro"] .portada .idn {justify-self:end;margin-right:5px}
+  [data-idn-tema="oscuro"] .portada small {
+    position:absolute; top:calc(24px + clamp(29px,8.5vw,44px)); left:50%;
+    transform:translate(-50%,-50%); white-space:nowrap; font-size:clamp(10px,2.8vw,14px);
+    letter-spacing:.12em; gap:7px;
+  }
+  [data-idn-tema="oscuro"] .portada small::before,
+  [data-idn-tema="oscuro"] .portada small::after {width:clamp(6px,2.8vw,22px)}
+  [data-idn-tema="oscuro"] .portada h1 {font-size:clamp(28px,9.5vw,56px);margin:15px 0 10px;}
+  [data-idn-tema="oscuro"] .portada h3 {line-height:1.4;margin-bottom:20px}
+  [data-idn-tema="oscuro"] .portada h3 span {display:block;}
+}
+@media(max-width:370px){
+  [data-idn-tema="oscuro"] .portada small::before,
+  [data-idn-tema="oscuro"] .portada small::after {display:none}
+}
+
+/* Admisiones */
+[data-idn-tema="oscuro"] #vista-admisiones,
+[data-idn-tema="oscuro"] #vista-contacto,
+[data-idn-tema="oscuro"] #vista-modalidades,
+[data-idn-tema="oscuro"] #vista-avisos {
+  --tinta:var(--idn-titulo); --borde:var(--idn-linea); --rosa:var(--idn-rosa);
+  background:var(--idn-fondo); color:var(--idn-titulo);
+}
+[data-idn-tema="oscuro"] #vista-admisiones .matricula { background:var(--idn-realce); border-color:var(--idn-rosa); }
+[data-idn-tema="oscuro"] #vista-admisiones .matricula strong { color:var(--idn-rosa); }
+[data-idn-tema="oscuro"] #vista-admisiones .costos h3 { color:var(--idn-titulo); }
+[data-idn-tema="oscuro"] #vista-admisiones table { background:var(--idn-panel); color:var(--idn-titulo); border-color:var(--idn-linea); }
+[data-idn-tema="oscuro"] #vista-admisiones thead th { background:var(--idn-realce); color:var(--idn-titulo); }
+[data-idn-tema="oscuro"] #vista-admisiones tbody tr + tr > * { border-color:var(--idn-linea); }
+[data-idn-tema="oscuro"] #vista-admisiones tbody tr:hover { background:#1b344e; }
+[data-idn-tema="oscuro"] #vista-admisiones .costos p { color:var(--idn-texto); }
+
+/* Modalidades. Las ilustraciones conservan el papel blanco y los colores originales. */
+[data-idn-tema="oscuro"] #vista-modalidades .mod-encabezado > div > span { color:var(--idn-rosa); }
+[data-idn-tema="oscuro"] #vista-modalidades .mod-bloque { background:var(--idn-panel); }
+[data-idn-tema="oscuro"] #vista-modalidades p { color:var(--idn-texto); }
+[data-idn-tema="oscuro"] #vista-modalidades .mod-nombre { color:var(--idn-titulo); }
+[data-idn-tema="oscuro"] #vista-modalidades .mod-horario { background:var(--idn-realce); }
+[data-idn-tema="oscuro"] #vista-modalidades .mod-horario div + div { border-color:#48647f; }
+[data-idn-tema="oscuro"] #vista-modalidades .mod-horario svg,
+[data-idn-tema="oscuro"] #vista-modalidades .mod-acelerado a,
+[data-idn-tema="oscuro"] #vista-modalidades .mod-ampliar { color:var(--idn-rosa); }
+[data-idn-tema="oscuro"] #vista-modalidades .mod-acelerado a:hover { color:white; }
+[data-idn-tema="oscuro"] #vista-modalidades .mod-nota { mix-blend-mode:normal; }
+[data-idn-tema="oscuro"] #vista-modalidades .mod-zoom img { background:#fff; border-radius:12px; }
+[data-idn-tema="oscuro"] #vista-modalidades .mod-reserva { background:var(--idn-realce); border-color:#6987a6; }
+[data-idn-tema="oscuro"] #vista-modalidades dialog button { background:#e3edf7; color:#1c3653; }
+[data-idn-tema="oscuro"] #vista-modalidades dialog button:focus-visible { outline-color:#274f78; }
+
+/* Contacto */
+[data-idn-tema="oscuro"] #vista-contacto .idn-tarjeta { background:var(--idn-panel); border-color:var(--idn-linea); }
+[data-idn-tema="oscuro"] #vista-contacto .idn-telefono,
+[data-idn-tema="oscuro"] #vista-contacto h3 { color:var(--idn-titulo); }
+[data-idn-tema="oscuro"] #vista-contacto .idn-boton { background:var(--idn-rosa); color:#14233b; }
+[data-idn-tema="oscuro"] #vista-contacto .idn-whatsapp { background:var(--idn-verde); color:#0b3026; }
+[data-idn-tema="oscuro"] #vista-contacto .idn-boton:hover { filter:brightness(1.08); }
+[data-idn-tema="oscuro"] #vista-contacto .idn-alternativa,
+[data-idn-tema="oscuro"] #vista-contacto address { color:var(--idn-texto); }
+[data-idn-tema="oscuro"] #vista-contacto .idn-alternativa a { color:var(--idn-verde); }
+[data-idn-tema="oscuro"] #vista-contacto .idn-ubicacion { border-color:var(--idn-linea); }
+[data-idn-tema="oscuro"] #vista-contacto a:focus-visible { outline-color:var(--idn-rosa); }
+
+/* Avisos */
+[data-idn-tema="oscuro"] #titulo-avisos::after {
+  background:linear-gradient(90deg,var(--idn-rosa) 0 56px,transparent 56px),
+    linear-gradient(var(--idn-linea),var(--idn-linea)) center / 100% 1px no-repeat;
+}
+[data-idn-tema="oscuro"] #vista-avisos .idn-avisos li { background:var(--idn-panel); border-color:var(--idn-linea); }
+[data-idn-tema="oscuro"] #vista-avisos .idn-calendario { border-color:var(--idn-linea); background:var(--idn-realce); }
+[data-idn-tema="oscuro"] #vista-avisos .idn-calendario span { background:var(--idn-rosa); color:#14233b; }
+[data-idn-tema="oscuro"] #vista-avisos p { color:var(--idn-texto); }
