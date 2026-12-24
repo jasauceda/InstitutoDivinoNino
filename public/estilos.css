@@ -221,3 +221,54 @@ html, body {
   background-color: #ffffff;
   color: #1c3653;
 }
+
+/* Carrusel de fotografías */
+
+.carrusel .marco {
+  height: auto;
+  aspect-ratio: 3 / 1;
+  overflow: visible;
+}
+
+.carrusel .diapositiva {
+  border-radius: inherit;
+  overflow: hidden;
+}
+
+.carrusel #foto {
+  object-fit: contain;
+}
+
+.carrusel .flecha {
+  top: calc(100% + 28px);
+}
+
+.carrusel .indicadores {
+  height: 56px;
+  align-items: center;
+}
+
+.ampliar-afiche {
+  display: none;
+}
+
+/* Adaptación para celulares */
+
+@media (max-width: 740px) {
+
+  .carrusel .marco {
+    aspect-ratio: 3 / 2;
+  }
+
+  .marco:has(#foto[src$="Carrusel_1.png"]) .ampliar-afiche {
+    display: block;
+    position: absolute;
+    top: 87.5%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #1c3653;
+    font: bold 14px Arial, sans-serif;
+    padding: 12px;
+    white-space: nowrap;
+  }
+}
