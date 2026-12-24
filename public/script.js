@@ -5,7 +5,7 @@ const imagenes = [
     url: "Fotos/Carrusel_1.png",
     texto: "Matrícula 2027"
   },
-  ...[2, 3, 4].map(n => ({
+  ...[5, 3, 4].map(n => ({
     get url() {
       const sufijo = pantallaMovil.matches ? "_mov" : "";
       return `Fotos/Carrusel_${n}${sufijo}.webp`;
