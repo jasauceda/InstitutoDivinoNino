@@ -45,7 +45,7 @@ cambiarPagina();
     {
       archivo: "Imagen_3.webp",
       movil: "Imagen_3_Mov.webp",
-      titulo: "Día de la Hondureñidad",
+      titulo: "Nuestras raíces.",
       descripcion: "Honramos la historia, las tradiciones y la riqueza cultural de los pueblos originarios de Honduras.",
       alt: "Nuestras raíces."
     },
