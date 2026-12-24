@@ -49,22 +49,91 @@
   </div>
 </section>
 
-<section class="pagina ficha" id="vista-admisiones" hidden>
-  <h2>Matrícula y mensualidades</h2>
-  <p>Selecciona un nivel para consultar la matrícula y la mensualidad.</p>
+<section class="pagina ficha" id="vista-admisiones" aria-labelledby="idn-costos" hidden>
+  <style>
+    #vista-admisiones { background:#f2f6fa; padding:40px 6% 56px; color:#1c3653; }
+    #vista-admisiones .costos { max-width:940px; margin:auto; }
+    #vista-admisiones .costos h2 { margin:0 0 22px; line-height:1.15; }
+    #vista-admisiones .matricula {
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+      padding:18px 26px; background:#1c3653; color:white;
+      border-radius:14px; border-left:6px solid #edbfca;
+    }
+    #vista-admisiones .matricula b { font-size:20px; }
+    #vista-admisiones .matricula span { display:block; color:#e3edf7; font-size:16px; }
+    #vista-admisiones .matricula strong {
+      font-size:clamp(28px,3vw,36px); line-height:1.15; white-space:nowrap;
+    }
+    #vista-admisiones .costos h3 {
+      margin:28px 0 12px; font:bold 25px/1.25 Georgia,serif; color:#1c3653;
+    }
+    #vista-admisiones table {
+      width:100%; background:white; border:1px solid #d8e2ec;
+      border-spacing:0; border-radius:14px; overflow:hidden;
+      font-size:16px; line-height:1.4; font-variant-numeric:tabular-nums;
+    }
+    #vista-admisiones :is(td,th) { padding:12px 22px; text-align:right; }
+    #vista-admisiones th:first-child { text-align:left; width:48%; }
+    #vista-admisiones thead th { background:#e4edf6; font-weight:700; }
+    #vista-admisiones tbody th { font-weight:500; }
+    #vista-admisiones td { font-weight:650; white-space:nowrap; }
+    #vista-admisiones tbody tr + tr > * { border-top:1px solid #e3ebf2; }
+    #vista-admisiones tbody tr:hover { background:#f5f9fc; }
+    #vista-admisiones .costos p { margin:18px 0 0; color:#506982; font-size:15px; }
+    @media (max-width:620px) {
+      #vista-admisiones { padding:26px 4% 38px; }
+      #vista-admisiones .costos h2 { font-size:clamp(23px,6.4vw,30px); margin-bottom:16px; }
+      #vista-admisiones .matricula { padding:14px; border-left-width:4px; }
+      #vista-admisiones .matricula b { font-size:18px; }
+      #vista-admisiones .matricula span { font-size:14px; }
+      #vista-admisiones .costos h3 { font-size:21px; margin-top:22px; }
+      #vista-admisiones table { font-size:clamp(13px,3.65vw,16px); }
+      #vista-admisiones :is(td,th) { padding:11px 2.2vw; }
+      #vista-admisiones th:first-child { width:44%; }
+    }
+  </style>
 
-  <details>
-    <summary>Prebásica</summary>
-    <p>Matrícula&nbsp; · &nbsp;<strong>Por Confirmar</strong><br>Mensualidad&nbsp; · &nbsp;<strong>Por Confirmar</strong></p>
-  </details>
-  <details>
-    <summary>Básica</summary>
-    <p>Matrícula&nbsp; · &nbsp;<strong>Por Confirmar</strong><br>Mensualidad&nbsp; · &nbsp;<strong>Por Confirmar</strong></p>
-  </details>
-  <details>
-    <summary>Media</summary>
-    <p>Matrícula&nbsp; · &nbsp;<strong>Por Confirmar</strong><br>Mensualidad&nbsp; · &nbsp;<strong>Por Confirmar</strong></p>
-  </details>
+  <div class="costos">
+    <h2 id="idn-costos">Matrícula y mensualidades</h2>
+    <div class="matricula">
+      <div>
+        <b>Matrícula</b>
+        <span>Para todos los cursos y modalidades</span>
+      </div>
+      <strong>L 300</strong>
+    </div>
+
+    <h3 id="idn-grados">Mensualidades por grado</h3>
+    <table aria-labelledby="idn-grados">
+      <thead>
+        <tr><th scope="col">Curso</th><th scope="col">Presencial</th><th scope="col">SEMED</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Séptimo</th><td>L 900</td><td>L 450</td></tr>
+        <tr><th scope="row">Octavo</th><td>L 900</td><td>L 450</td></tr>
+        <tr><th scope="row">Noveno</th><td>L 900</td><td>L 450</td></tr>
+        <tr><th scope="row">Décimo</th><td>L 950</td><td>L 500</td></tr>
+        <tr><th scope="row">11.º Salud</th><td>L 1,000</td><td>L 550</td></tr>
+        <tr><th scope="row">11.º Informática</th><td>L 1,000</td><td>L 550</td></tr>
+        <tr><th scope="row">11.º BCH</th><td>L 1,100</td><td>L 600</td></tr>
+        <tr><th scope="row">12.º Salud</th><td>L 1,200</td><td>L 650</td></tr>
+        <tr><th scope="row">12.º Informática</th><td>L 1,200</td><td>L 650</td></tr>
+      </tbody>
+    </table>
+
+    <h3 id="idn-semed">Otros programas SEMED</h3>
+    <table aria-labelledby="idn-semed">
+      <thead>
+        <tr><th scope="col">Programa</th><th scope="col">Mensualidad</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Acelerado</th><td>L 600</td></tr>
+        <tr><th scope="row">Ciclo domingo</th><td>L 500</td></tr>
+        <tr><th scope="row">Acelerado domingo</th><td>L 700</td></tr>
+      </tbody>
+    </table>
+    <p role="note"><strong>Nota sobre las mensualidades</strong><br>Los montos indicados corresponden a un plan de <strong>12 mensualidades</strong>. Si se opta por un plan de <strong>10 mensualidades</strong>, se ajustará el valor de cada cuota.</p>
+  </div>
 </section>
 
 <section class="pagina ficha" id="vista-contacto" hidden>
