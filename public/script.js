@@ -1,9 +1,30 @@
-// Sustituye cada cadena vacía por la URL de la foto y describe la imagen en "texto".
+const pantallaMovil = window.matchMedia("(max-width: 740px)");
+
 const imagenes = [
-  { url: "", texto: "Imagen 1" },
-  { url: "", texto: "Imagen 2" },
-  { url: "", texto: "Imagen 3" }
+  {
+    url: "Fotos/Carrusel_1.png",
+    texto: "Matrícula 2027"
+  },
+  ...[2, 3, 4].map(n => ({
+    get url() {
+      const sufijo = pantallaMovil.matches ? "_mov" : "";
+      return `Fotos/Carrusel_${n}${sufijo}.webp`;
+    },
+    texto: `Instituto Divino Niño · Foto ${n - 1}`
+  }))
 ];
+
+pantallaMovil.addEventListener("change", () => mostrar(actual));
+
+// Permite ampliar el afiche desde el celular.
+const ampliar = document.createElement("a");
+ampliar.href = imagenes[0].url;
+ampliar.textContent = "Ampliar afiche";
+ampliar.className = "ampliar-afiche";
+ampliar.target = "_blank";
+ampliar.rel = "noopener";
+
+document.querySelector(".carrusel .marco").append(ampliar);
 
 const menu = document.querySelectorAll(".menu a");
 const precios = document.querySelector(".ver-precios");
