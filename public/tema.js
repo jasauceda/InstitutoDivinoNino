@@ -4,7 +4,7 @@
   const raiz = document.documentElement;
   if (raiz.hasAttribute("data-idn-tema")) return;
   const clave = "idn.tema";
-  const sistema = window.matchMedia("(prefers-color-scheme: dark)");
+
   const nombres = { auto: "Automático", claro: "Claro", oscuro: "Oscuro" };
   let preferencia = "auto";
   let abrir, panel;
@@ -24,15 +24,36 @@
     return etiqueta;
   }
   const esquema = meta("color-scheme");
+  // Anunciar ambos esquemas antes de consultar la preferencia del navegador.
+  esquema.content = "light dark";
+  const sistema = window.matchMedia("(prefers-color-scheme: dark)");
   const barra = meta("theme-color");
 
+  // Algunos navegadores oscurecen el fondo del sistema incluso cuando
+  // la consulta de preferencia indica claro. Comprobarlo sin mostrar nada.
+  function oscurecimientoDetectado() {
+    if (!document.body || window.matchMedia("(forced-colors: active)").matches ||
+        !window.CSS || !CSS.supports("background-color", "Canvas")) return false;
+    const prueba = document.createElement("div");
+    prueba.style.cssText = "display:none;color-scheme:light;background-color:Canvas";
+    document.body.appendChild(prueba);
+    const fondo = getComputedStyle(prueba).backgroundColor;
+    prueba.remove();
+    const canales = fondo.match(/^rgb\((\d+),\s*(\d+),\s*(\d+)\)$/);
+    return !!canales && canales.slice(1).every(canal => Number(canal) < 128);
+  }
+
   function aplicar() {
-    const oscuro = preferencia === "auto" ? sistema.matches : preferencia === "oscuro";
+    const automatico = preferencia === "auto";
+    raiz.dataset.idnModo = preferencia;
+    const soporte = automatico ? "light dark" : preferencia === "oscuro" ? "dark" : "only light";
+    if (esquema.content !== soporte) esquema.content = soporte;
+    const oscuro = automatico ? sistema.matches || oscurecimientoDetectado() : preferencia === "oscuro";
     raiz.dataset.idnTema = oscuro ? "oscuro" : "claro";
-    esquema.content = oscuro ? "dark" : "only light";
     barra.content = oscuro ? "#0d1c30" : "#ffffff";
     if (!abrir) return;
     const detalle = preferencia === "auto" ? (oscuro ? " (oscuro)" : " (claro)") : "";
+    panel.querySelector(".idn-tema-actual").textContent = oscuro ? "Tema actual: oscuro" : "Tema actual: claro";
     abrir.title = "Cambiar tema · " + nombres[preferencia] + detalle;
     abrir.setAttribute("aria-label", abrir.title);
     for (const opcion of panel.querySelectorAll("button")) {
@@ -45,6 +66,10 @@
   const seguirSistema = () => { if (preferencia === "auto") aplicar(); };
   if (sistema.addEventListener) sistema.addEventListener("change", seguirSistema);
   else sistema.addListener(seguirSistema);
+  window.addEventListener("pageshow", seguirSistema);
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) seguirSistema();
+  });
   window.addEventListener("storage", evento => {
     if (evento.key === clave || evento.key === null) {
       preferencia = leer(evento.newValue);
@@ -66,6 +91,7 @@
       <button type="button" id="idn-tema-abrir" aria-expanded="false"
         aria-controls="idn-tema-opciones">${sol}${luna}</button>
       <div id="idn-tema-opciones" role="group" aria-label="Tema de la página" hidden>
+        <div class="idn-tema-actual"></div>
         <button type="button" value="auto">${auto}Automático</button>
         <button type="button" value="claro">${sol}Claro</button>
         <button type="button" value="oscuro">${luna}Oscuro</button>
@@ -79,6 +105,7 @@
     }
     abrir.addEventListener("click", () => {
       if (!panel.hidden) return cerrar();
+      seguirSistema();
       panel.hidden = false;
       abrir.setAttribute("aria-expanded", "true");
     });

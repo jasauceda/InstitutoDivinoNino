@@ -1,8 +1,13 @@
 /* Instituto Divino Niño · Apariencia de las cinco pestañas */
-html[data-idn-tema="claro"] { color-scheme:only light; background:#fff; }
+html { color-scheme:light dark; }
+@media (prefers-color-scheme:dark) {
+  html:not([data-idn-tema]) { background:#0c192c; color:#f3f7ff; }
+}
+html[data-idn-modo="claro"] { color-scheme:only light; }
+html[data-idn-modo="oscuro"] { color-scheme:only dark; }
+html[data-idn-tema="claro"] { background:#fff; }
 html[data-idn-tema="claro"] body { background:#fff; }
 html[data-idn-tema="oscuro"] {
-  color-scheme:only dark;
   --idn-fondo:#0c192c; --idn-panel:#142940; --idn-realce:#203b57;
   --idn-titulo:#f3f7ff; --idn-texto:#c5d7eb; --idn-rosa:#f6bed0;
   --idn-linea:#395571; --idn-verde:#7ee5ba;
@@ -42,6 +47,10 @@ html[data-idn-tema="oscuro"] #idn-tema-abrir .idn-luna,
   position:absolute; top:calc(100% + 9px); right:0; padding:6px; border-radius:15px;
   border:1px solid var(--t-borde); background:var(--t-fondo); width:min(186px,80vw);
   box-shadow:0 10px 32px #06142638; box-sizing:border-box;
+}
+#idn-tema-opciones .idn-tema-actual {
+  padding:8px 9px 10px; margin-bottom:4px; border-bottom:1px solid var(--t-borde);
+  color:var(--t-texto); font:500 14px/1.3 Arial,sans-serif;
 }
 #idn-tema-opciones button {
   display:flex; align-items:center; gap:10px; width:100%; padding:10px;
