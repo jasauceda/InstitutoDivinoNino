@@ -1,0 +1,58 @@
+/* La imagen sustituye la portada de admisiones solo al abrir Avisos. */
+body:has(#vista-avisos:not([hidden])) .portada { display:none; }
+@media (max-width:560px) {
+  .menu:has(a[href="#avisos"]) { gap:0; justify-content:space-evenly; flex-wrap:wrap; }
+  .menu:has(a[href="#avisos"]) a { font-size:clamp(13px,3.65vw,15px); padding:15px 2px 12px; }
+}
+#vista-avisos {
+  --tinta:#1c3653;
+  color:var(--tinta);
+  background:#f2f6fa;
+  padding:clamp(20px,3vw,40px) 5% 60px;
+  min-height:calc(100vh - 60px);
+  box-sizing:border-box;
+}
+#vista-avisos .idn-mural { max-width:1060px; margin:auto; }
+#vista-avisos .idn-anuncio {
+  display:block; width:100%; height:auto; border-radius:18px;
+  box-shadow:0 2px 6px #1c36530c;
+}
+#titulo-avisos {
+  display:flex; align-items:center; gap:22px;
+  margin:clamp(26px,3vw,40px) 0 20px;
+  font:bold clamp(26px,3vw,38px)/1.2 Georgia,serif;
+  color:var(--tinta);
+}
+#titulo-avisos::after {
+  content:""; height:3px; flex:1;
+  background:linear-gradient(90deg,#e9a8bb 0 56px,transparent 56px),
+    linear-gradient(#cedce8,#cedce8) center / 100% 1px no-repeat;
+}
+#vista-avisos .idn-avisos { display:grid; list-style:none; padding:0; margin:0; gap:16px; }
+#vista-avisos .idn-avisos li {
+  display:flex; align-items:center; gap:clamp(18px,2.5vw,32px);
+  background:#fff; border:1px solid #d4e1ec; border-radius:16px;
+  padding:26px 30px; box-shadow:0 3px 8px #1c365305;
+}
+#vista-avisos .idn-calendario {
+  flex:none; width:78px; text-align:center; border:1px solid #cedce9;
+  border-radius:12px; overflow:hidden; font:700 14px/1.2 Arial,sans-serif;
+}
+#vista-avisos .idn-calendario span {
+  display:block; background:var(--tinta); padding:6px 0;
+  text-transform:uppercase; letter-spacing:1.6px; color:white;
+}
+#vista-avisos .idn-calendario b { display:block; padding:8px 0; font-size:32px; line-height:1.1; }
+#vista-avisos .idn-mensaje { min-width:0; overflow-wrap:anywhere; }
+#vista-avisos time { display:block; font-weight:700; font-size:20px; line-height:1.35; }
+#vista-avisos p { margin:6px 0 0; color:#435d77; line-height:1.55; white-space:pre-line; }
+@media (max-width:620px) {
+  #vista-avisos { padding:18px 4% 36px; }
+  #vista-avisos .idn-anuncio { border-radius:12px; }
+  #titulo-avisos { gap:14px; margin:26px 0 16px; }
+  #vista-avisos .idn-avisos li { align-items:flex-start; padding:18px 14px; gap:14px; border-radius:13px; }
+  #vista-avisos .idn-calendario { width:52px; font-size:12px; border-radius:9px; }
+  #vista-avisos .idn-calendario b { font-size:24px; padding:6px 0; }
+  #vista-avisos time { font-size:16px; }
+  #vista-avisos p { font-size:15px; }
+}

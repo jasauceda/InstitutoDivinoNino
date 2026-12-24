@@ -1,0 +1,42 @@
+INSTITUTO DIVINO NIÑO · AVISOS
+
+Instalación en GitHub
+
+1. Abre la carpeta public del repositorio y selecciona Add file > Upload files.
+   Arrastra la carpeta avisos completa. Guarda con Commit changes.
+   Deben quedar estos tres archivos dentro de public/avisos/
+
+   avisos.js
+   avisos.css
+   inicio-clases-2027.webp
+
+2. En public/index.html, busca al final la línea que carga script.js.
+   Justo antes de esa línea, añade la que carga avisos/avisos.js.
+   El final debe quedar así, con cada script una sola vez y en este orden.
+
+   <script src="avisos/avisos.js"></script>
+   <script src="script.js"></script>
+   </body>
+   </html>
+
+3. Guarda con Commit changes. Cuando se publique el cambio, abre la pestaña
+   Avisos después de Contacto. También puedes añadir #avisos a la URL de inicio.
+
+Cómo publicar otro aviso
+
+Edita public/avisos/avisos.js en GitHub. Al principio, completa los dos campos
+de una de las líneas vacías. Usa la fecha del evento en formato DD/MM/AAAA.
+Ejemplo de formato (el aviso del inicio de clases ya está incluido)
+
+    { fecha: "08/02/2027", descripcion: "Iniciamos las clases del año escolar 2027. ¡Les damos la bienvenida al Instituto Divino Niño!" },
+
+Conserva las comillas y la coma al final. Para citar palabras en el mensaje,
+usa comillas latinas «así». Guarda con Commit changes. La lista se ordena
+por fecha, de la más reciente a la más antigua. Los avisos anteriores
+permanecen hasta que borres su línea. Los campos vacíos y fechas no válidas
+no se muestran. Si se acaban las líneas, copia esta dentro de la lista
+
+    { fecha: "", descripcion: "" },
+
+La portada es independiente de los avisos. Para cambiarla, coloca la imagen
+nueva dentro de public/avisos/ y actualiza portada y textoPortada en avisos.js.
