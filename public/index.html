@@ -136,17 +136,91 @@
   </div>
 </section>
 
-<section class="pagina ficha" id="vista-contacto" hidden>
-  <h2>Contacto</h2>
-  <p>Próximamente encontrarás aquí la ubicación y los horarios de atención del instituto.</p>
-  <details>
-    <summary>Ubicación</summary>
-    <p>Dirección y mapa pendientes de confirmación.</p>
-  </details>
-  <details>
-    <summary>WhatsApp y horarios de atención</summary>
-    <p>Número y horarios pendientes de confirmación.</p>
-  </details>
+<section class="pagina ficha" id="vista-contacto" aria-labelledby="titulo-contacto" hidden>
+  <style>
+    #vista-contacto { padding:40px 6% 54px; background:#f2f6fa; color:#1c3653; }
+    #vista-contacto .idn-contacto { max-width:940px; margin:auto; }
+    #vista-contacto h2 { margin:0 0 22px; }
+    #vista-contacto .idn-datos {
+      background:white; border:1px solid #d8e2ec; border-radius:14px;
+      padding:0 clamp(18px,3vw,32px);
+    }
+    #vista-contacto .idn-fila {
+      display:flex; align-items:center; justify-content:space-between;
+      flex-wrap:wrap; gap:18px; padding:26px 0;
+    }
+    #vista-contacto .idn-fila + .idn-fila { border-top:1px solid #d8e2ec; }
+    #vista-contacto h3 { margin:0 0 7px; font:bold 23px/1.2 Georgia,serif; color:#1c3653; }
+    #vista-contacto address, #vista-contacto p { margin:0; font-style:normal; color:#506982; }
+    #vista-contacto .idn-tel { white-space:nowrap; font-size:20px; letter-spacing:.02em; }
+    #vista-contacto .idn-acciones { display:flex; flex-wrap:wrap; gap:10px; }
+    #vista-contacto .idn-boton {
+      display:inline-flex; justify-content:center; align-items:center; gap:8px;
+      background:#1c3653; color:white; text-decoration:none; font-size:16px;
+      font-weight:600; padding:12px 18px; line-height:1.35; border-radius:8px;
+      box-sizing:border-box; min-height:46px;
+    }
+    #vista-contacto .idn-whatsapp { background:#087550; }
+    #vista-contacto .idn-boton:hover { filter:brightness(.88); }
+    #vista-contacto .idn-boton:focus-visible { outline:3px solid #3476a9; outline-offset:3px; }
+    #vista-contacto svg { width:20px; height:20px; flex-shrink:0; }
+    @media (max-width:740px) {
+      #vista-contacto { padding:26px 4% 36px; }
+      #vista-contacto h2 { margin-bottom:16px; }
+      #vista-contacto h3 { font-size:21px; }
+      #vista-contacto .idn-fila { padding:20px 0; gap:14px; }
+      #vista-contacto .idn-acciones { width:100%; }
+      #vista-contacto .idn-boton { flex:1 1 124px; padding:12px 8px; font-size:15px; }
+      #vista-contacto address { font-size:16px; }
+    }
+  </style>
+  <div class="idn-contacto">
+    <h2 id="titulo-contacto">Contacto</h2>
+    <div class="idn-datos">
+      <div class="idn-fila">
+        <div>
+          <h3>Teléfono y WhatsApp</h3>
+          <p class="idn-tel">+504 9839-0491</p>
+        </div>
+        <div class="idn-acciones">
+          <a class="idn-boton" href="tel:+50498390491" aria-label="Llámanos al +504 9839-0491">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 3H4.7A2 2 0 0 0 2.8 5.3a19 19 0 0 0 15.9 15.9A2 2 0 0 0 21 19.3V16a2 2 0 0 0-1.6-2l-3.2-.7a2 2 0 0 0-1.9.6l-1.4 1.4a15 15 0 0 1-5.1-5.1l1.4-1.4a2 2 0 0 0 .6-1.9L9 4.5A2 2 0 0 0 7 3Z"/>
+            </svg>
+            Llámanos
+          </a>
+          <a class="idn-boton idn-whatsapp" href="https://wa.me/50498390491"
+             target="_blank" rel="noopener noreferrer" aria-label="WhatsApp del instituto, +504 9839-0491">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3.8 16.4a9.4 9.4 0 1 1 3.7 3.7L2 22Z"/>
+              <path d="M8.8 7.2c-.7 0-1.5 1.1-1.5 2.3 0 2.5 4.7 7.3 7.3 7.3 1 0 2.3-.8 2.3-1.7l-2.7-1.4-1.1 1a9.5 9.5 0 0 1-3.8-3.9l1-1Z" fill="currentColor" stroke-width=".9"/>
+            </svg>
+            WhatsApp
+          </a>
+        </div>
+      </div>
+      <div class="idn-fila">
+        <div>
+          <h3>Ubicación</h3>
+          <address>
+            <strong>Calle La Concordia</strong><br>
+            Continuo al IHSS<br>
+            Tegucigalpa, Francisco Morazán, Honduras
+          </address>
+        </div>
+        <div class="idn-acciones">
+          <a class="idn-boton" href="https://www.google.com/maps/dir/?api=1&amp;destination=Instituto+Divino+Ni%C3%B1o%2C+Calle+La+Concordia%2C+Tegucigalpa%2C+Honduras&amp;destination_place_id=ChIJFXRWJ7ejb48RSHKVx90kBLo"
+             target="_blank" rel="noopener noreferrer" aria-label="Cómo llegar al Instituto Divino Niño en Google Maps">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/>
+              <circle cx="12" cy="10" r="2.8"/>
+            </svg>
+            Cómo llegar
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 </main>
 <script src="script.js"></script>
